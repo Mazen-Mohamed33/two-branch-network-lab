@@ -46,16 +46,19 @@ All LAN subnets use a /24 subnet mask (255.255.255.0).
 | DHCP address assignment on client PCs | IP, gateway, and DNS assigned automatically | Passed |
 | DNS name resolution (web.google.com, web.glx.com) | Names resolve to server IPs | Passed |
 
-## Troubleshooting Scenario
+## Troubleshooting
 
-**DNS Resolution Issue:**
+### Issue 1: DHCP not working in VLAN 15 and VLAN 20
 
-The Alexandria website was initially inaccessible because its DNS A record contained an incorrect IP address.
+- **Symptom:** PCs in VLAN 15 (HR) and VLAN 20 (Sales) did not receive IP addresses from the DHCP server.
+- **Cause:** An ACL on Router2 was blocking DHCP traffic between the router (acting as the DHCP relay) and the server, including the server's replies.
+- **Fix:** Updated the ACL to permit the DHCP traffic between the relay and the server, while keeping all other inter-VLAN traffic blocked.
 
-- Incorrect IP: 192.68.4.2
-- Correct IP: 192.168.4.2
+### Issue 2: Website not loading by name (DNS)
 
-Identified the typo in the DNS record and corrected it, restoring website access.
+- **Symptom:** The Alexandria website did not open from the browser.
+- **Cause:** The DNS A record contained a typo in the IP address (`192.68.4.2` instead of `192.168.4.2`).
+- **Fix:** Corrected the A record, and the website became accessible.
 
 ## Screenshots
 
