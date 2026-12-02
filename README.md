@@ -68,6 +68,9 @@ Identified the typo in the DNS record and corrected it, restoring website access
 ### ACL Test and Inter-Branch Connectivity (Alexandria HR)
 ![ACL Blocked](screenshots/acl-blocked.png)
 
+- ping 192.168.1.10 (Cairo IT): succeeds, confirming inter-branch connectivity.
+- ping 192.168.4.10 (Alexandria IT): blocked by the ACL on the router (Destination host unreachable).
+
 ## Repository Contents
 
 - `two-branch-network-lab.pkt`: Packet Tracer project file (open it to explore and test).
