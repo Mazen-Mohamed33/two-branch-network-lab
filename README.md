@@ -65,11 +65,8 @@ Identified the typo in the DNS record and corrected it, restoring website access
 ### Website Access via DNS (Cairo to Alexandria)
 ![Web Test](screenshots/web-test.png)
 
-### ACL Test: HR to IT Blocked (Alexandria)
+### ACL Test and Inter-Branch Connectivity (Alexandria HR)
 ![ACL Blocked](screenshots/acl-blocked.png)
-
-### Inter-Branch Connectivity (Alexandria HR to Cairo IT)
-![Inter-Branch Ping](screenshots/inter-branch-ping.png)
 
 ## Repository Contents
 
