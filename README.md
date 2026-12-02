@@ -48,13 +48,25 @@ All LAN subnets use a /24 subnet mask (255.255.255.0).
 
 ## Troubleshooting
 
-### Issue 1: DHCP not working in VLAN 15 and VLAN 20
+### Issue 1: No connectivity to the default gateway
+
+- **Symptom:** PCs could not ping their default gateway.
+- **Cause:** Cables were connected to the wrong ports.
+- **Fix:** Reconnected the cables correctly and verified link status.
+
+### Issue 2: PC4 received 0.0.0.0 as its default gateway from DHCP
+
+- **Symptom:** PC4 obtained its address through DHCP but received 0.0.0.0 as the default gateway.
+- **Cause:** The DHCP pool configuration was not set correctly (the default pool was being used).
+- **Fix:** Corrected the DHCP pool settings so clients receive the proper default gateway.
+
+### Issue 3: DHCP not working in VLAN 15 and VLAN 20
 
 - **Symptom:** PCs in VLAN 15 (HR) and VLAN 20 (Sales) did not receive IP addresses from the DHCP server.
 - **Cause:** An ACL on Router2 was blocking DHCP traffic between the router (acting as the DHCP relay) and the server, including the server's replies.
 - **Fix:** Updated the ACL to permit the DHCP traffic between the relay and the server, while keeping all other inter-VLAN traffic blocked.
 
-### Issue 2: Website not loading by name (DNS)
+### Issue 4: Website not loading by name (DNS)
 
 - **Symptom:** The Alexandria website did not open from the browser.
 - **Cause:** The DNS A record contained a typo in the IP address (`192.68.4.2` instead of `192.168.4.2`).
